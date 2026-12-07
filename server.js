@@ -54,12 +54,19 @@ app.post("/angel/login", async (req, res) => {
       totp
     );
 
-    if (!result || !result.status || !result.data) {
-      return res.status(401).json({
-        success: false,
-        message: "Angel One login failed"
-      });
-    }
+   if (!result || !result.status || !result.data) {
+  console.error("Angel API Login Response:", {
+    status: result?.status,
+    message: result?.message,
+    errorcode: result?.errorcode
+  });
+
+  return res.status(401).json({
+    success: false,
+    message: result?.message || "Angel One login failed",
+    errorcode: result?.errorcode || "UNKNOWN"
+  });
+}
 
     angelSession.jwtToken = result.data.jwtToken;
     angelSession.feedToken = result.data.feedToken;
